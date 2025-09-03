@@ -1,0 +1,140 @@
+body {
+  background: #FFCC33; /* mostaza */
+}
+
+::selection {
+  background: #FFCC33;
+}
+
+.finder-box {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top:50%;
+  left:50%;
+}
+
+.finder-box .field-holder {    
+  height: 70px;
+  width:70px;
+  overflow: hidden;
+  background: rgba(255,255,255,0);
+  border-radius:6px;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+.finder-box.open .field-holder {
+  width:450px;
+  border-radius: 50px;
+  background: rgba(0,0,0,0.2);
+  transition: all .5s cubic-bezier(0.000, 0.105, 0.035, 1.570);
+}
+
+.finder-box .field-holder .finder-input {
+  width:100%;
+  height: 50px;
+  padding:0px 70px 0 20px;
+  opacity: 0;
+  position: absolute;
+  top:0px;
+  left:0px;
+  background: transparent;
+  box-sizing: border-box;
+  border:none;
+  outline:none;
+  font-family:"Open Sans", Arial, Verdana;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color:#FFF; /* texto blanco */
+  transform: translate(0, 60px);
+  transition: all .3s cubic-bezier(0.000, 0.105, 0.035, 1.570);
+  transition-delay: 0.3s;
+}
+.finder-box .field-holder .finder-input::placeholder {
+  color: #FFF; /* placeholder en blanco */
+}
+.finder-box.open .field-holder .finder-input {
+  opacity: 1;
+  transform: translate(0, 10px);
+}
+
+.finder-box .field-holder .finder-btn {
+  width:70px;
+  height:70px;
+  border:none;
+  border-radius:6px;
+  background: #FFF;
+  padding:0px;
+  outline:none;
+  position: relative;
+  z-index: 2;
+  float:right;
+  cursor: pointer;
+  transform: rotate(-90deg);
+  transition: all 0.3s ease-in-out;
+}
+.finder-box.open .field-holder .finder-btn {
+  width: 50px;
+  height:50px;
+  margin: 10px;
+  border-radius: 30px;
+}
+
+.finder-box .field-holder .finder-btn i {
+  width:22px;
+  height:22px;
+  display: inline-block;
+  vertical-align: middle;
+  position:relative;
+  transform: rotate(45deg);
+  transition: all .4s cubic-bezier(0.650, -0.600, 0.240, 1.650);
+}
+
+/* lupa */
+.finder-box .field-holder .finder-btn i::before, 
+.finder-box .field-holder .finder-btn i::after {
+  position: absolute; 
+  content:'';
+}
+.finder-box .field-holder .finder-btn i::before {
+  width: 4px;
+  height: 11px;
+  left: 9px;
+  top: 18px;
+  border-radius: 2px;
+  background: #2C3E50; /* mango */
+  transition: all .3s ease-in-out;
+}
+.finder-box .field-holder .finder-btn i::after {
+  width: 14px;
+  height: 14px;
+  left: 0px;
+  top: 0px;
+  border-radius: 16px;
+  border: 4px solid #2C3E50; /* aro */
+  transition: all .3s ease-in-out;
+}
+
+/* cuando está activo, se convierte en X */
+.finder-box.open .field-holder .finder-btn i {
+  width: 20px;
+  height: 20px;
+  transform: rotate(45deg);
+}
+.finder-box.open .field-holder .finder-btn i::before {
+  width: 3px;
+  height: 20px;
+  left: 8px;
+  top: 0px;
+  background: #2C3E50;
+  border: none;
+}
+.finder-box.open .field-holder .finder-btn i::after {
+  width: 20px;
+  height: 3px;
+  left: 0px;
+  top: 8px;
+  background: #2C3E50;
+  border: none;
+  border-radius: 2px;
+}
